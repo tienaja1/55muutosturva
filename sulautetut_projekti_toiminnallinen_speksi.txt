@@ -1,0 +1,87 @@
+
+Odotus:
+Akun tilan tarkkailu, varoitukset jos liian vähän. 
+-- potentiometri jolla voi säätää akun tilaa simuloivan arvon jota pienentämällä voidaan tarkistaa että mm error viestii generoituu jos se on liian pieni. 
+Akku pitää raspberry kokojan päällä. 
+--softa on myös kokoajan päällä. eli softa polkaistaan päälle ja sen jälkeen se toimii ikiloopissa. 
+--Siirtyminen käynnistyssekvenssiin käyttäjän herätteellä.  
+
+Käynnistyssekvenssi: 
+1.Tarkistus bensan tilasta.
+-- potentiometri jolla voi säätää akun tilaa simuloivan arvon jota pienentämällä voidaan tarkistaa että mm error viestii generoituu jos se on liian pieni.
+--Jos liian pieni palataan odotus tilaan. 
+2. akun tilan tarkistus.
+-- potentiometri jolla voi säätää akun tilaa simuloivan arvon jota pienentämällä voidaan tsarkistaa että mm error viestii generoituu jos se on liian pieni.
+--Jos liian pieni palataan odotus tilaan. 
+3. tarkistus onko bensan syöttö päällä
+--Tarkistus pinnin tilaa mittaamalla. (optiona ledi joka simuloi bensapumppua)
+4. bensan syöttö päälle häläri jos hämminkiä 
+--Tarkistus pinnin tilaa mittaamalla. (optiona ledi joka simuloi bensapumppua)
+--jos ongelmia palataan odotus tilaan. 
+5. Virrat päälle. häläri jos hämminkiä 
+--Tarkistus pinnin tilaa mittaamalla. (optiona ledi joka simuloi virtoja)
+--jos ongelmia palataan odotus tilaan. 
+6. Startin käyttäminen (n 3 s parametrisoitava) (optiona ledi joka simuloi käynnistystä)
+7. Output perusteella tsekkaus että sähköä tulee n 5 s jälkeen (voi laajentaa niin että sähkön tuottoa pollataan kokoajan)
+--Tarkistus pinnin tilaa mittaamalla. (optiona ledi joka simuloi virtoja)
+-- jos sähköä ei tule niin lähetetään error viesti. tämän jälkeen käyttäjä tarkistaa bensan syötön ja virrat ja päättää painaako start nappia uudelleen.
+-- Kolme kertaa (parametrisoitavissa) uudelleen käynnistys. jos kolmen kerran jälkeen ei onnistu niin palataan odotus tilaan. 
+-- Jos onnistuu mennään käynnissä tilaan 
+ 
+ 
+Käynnissä ollessa:  
+1. käynnissä ollessa pollaus sähkön syötöstä se että mökkiin menee virtaa.  
+--Tarkistus pinnin tilaa mittaamalla. (optiona ledi joka simuloi virtoja)
+--Jos sähköä ei kulje siirtyminen sammutustila.  
+2. Tarkistus bensan tilasta. Käynnissä ollessa varoituksia kun bensaa 30 & ja 20 % ja 10% (Tämä voisi olla stringi joka on näkyvillä kokoajan lukema vain vaihtuu) 
+automaattinen sammutus jos bensaa alle 5 % jäljellä. Siityminen sammutus tilaan. 
+-- potentiometri jolla voi säätää akun tilaa simuloivan arvon jota pienentämällä voidaan tarkistaa että mm error viestii generoituu jos se on liian pieni.
+--Sammutustilaan siirtyminen käyttäjän antamalla herätteellä.  
+
+Sammutus:
+1. Erillinen nappi joka keskeyttää bensan syötön 
+--Tarkistus pinnin tilaa mittaamalla. (optiona ledi joka simuloi bensapumppua)
+2. virrat pois
+--Tarkistus pinnin tilaa mittaamalla. (optiona ledi joka simuloi virtoja)
+3. Output perusteella tsekkaus että sähköä ei tule n 5 s jälkeen 
+--Tarkistus pinnin tilaa mittaamalla. (optiona ledi joka simuloi virtoja)
+4. Jos ei onnistu 4 kertaa yritetään käynnistää uudelleen ja perään sammuttaa bensan syöttö. JOs ei onnistu niin sammutetaan vain virta ja ootellaa bensan loppumista. 
+--palataan odotus tilaan. 
+
+Odotus uudelleen : 
+ 
+ 
+Jatkokehitystä.
+Varoitukset:(nice to have features) 
+Lämpötila nousee (käynnissä ollessa, automaattisammutus?)
+ehkä öljyn paine (käynnissä ollessa, automaattisammutus?)
+kuorman ohjaaminen, esim. lämmittimen rele päälle
+Raspberry pi pitää pystyä reboottaamaan. (raspberryn käynnistyessä sen on automaattisesti käynnistettävä softa) 
+softan on pystyttävä reboottaan. 
+Softan kaatuessa sen on pystyttävä nousemaan pystyyn. 
+Yhteydet Raspberryn ja läppäriin väliin tarkistus. 
+-- listen. Yritetää ottaa yhteys ja error viesti jos yhteyden otto ei onnistu.
+
+
+##################################################################################################################################
+
+--Laptop simuloi kännykkää. 
+--käyttäjä ohjaa järjestelmää laptopilta 
+--aggrekaatti voi toimia manuaalisena.
+--Viestit kulkee myös manuaalisen toiminnan tapahtuessa eli jos agrekaatti operoidaan käsin viestit kulkee silloinkin raspberryn kautta laptopille. 
+--TCP/IP yhteys raspberryn ja laptopin välillä. 
+
+
+--Rakennetaan demo: 
+bensan syöttö napilla joka jää päälle.
+bensan syötön katkaisu napilla. tämä palauttaa bensansyötön napin alkutilaan.
+virran syöttö on/off kytkimellä. 
+start moottorin käyttö osoitetaan ledillä. 
+Agrekaatista mökkiin lähtevän virran tarkistus. lukemalla pinnistä. 
+bensan määrä simuloidaan potikalla. 
+akun tilaa myös simuloidaan potikalla. 
+
+
+
+
+
